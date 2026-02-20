@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fruitique | Premium Fresh Fruit Gallery</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #1a2a3a; /* Navy Elegant */
+        --accent-color: #8da47e; /* Sage Green Soft */
+        --light-bg: #fdfdfd;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        overflow-x: hidden;
+        background-color: var(--light-bg);
+        color: #333;
+      }
+
+      h1,
+      h2,
+      h3,
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        letter-spacing: 1px;
+      }
+
+      /* --- Navigation & Sidebar --- */
+      .navbar {
+        padding: 20px 0;
+        transition: all 0.3s;
+      }
+      .nav-link {
+        color: var(--primary-color) !important;
+        font-weight: 500;
+        margin: 0 10px;
+      }
+      .offcanvas {
+        background-color: var(--primary-color);
+        color: white;
+        width: 300px;
+      }
+
+      /* --- Hero Section --- */
+      .hero {
+        height: 100vh;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
+          url("https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=2070");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+      }
+
+      /* --- Cards & Buttons --- */
+      .card-product {
+        border: none;
+        transition: all 0.4s ease;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+      .card-product:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      }
+      .btn-elegant {
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 0;
+        padding: 12px 35px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        transition: 0.3s;
+        border: 1px solid var(--primary-color);
+      }
+      .btn-elegant:hover {
+        background-color: transparent;
+        color: var(--primary-color);
+      }
+
+      /* --- WhatsApp Floating Button --- */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #25d366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 2px 5px 20px rgba(0, 0, 0, 0.2);
+        z-index: 1000;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        color: white;
+        background-color: #128c7e;
+      }
+
+      /* --- Form Styling --- */
+      .form-control {
+        border-radius: 0;
+        border: 1px solid #ddd;
+        padding: 12px;
+      }
+      .form-control:focus {
+        border-color: var(--accent-color);
+        box-shadow: none;
+      }
+
+      section {
+        padding: 100px 0;
+      }
+      .section-title h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      .divider {
+        width: 60px;
+        height: 2px;
+        background: var(--accent-color);
+        margin: 0 auto 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm"
+    >
+      <div class="container">
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebarMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand fs-3 fw-bold" href="#">FRUITIQUE</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto text-uppercase small fw-bold">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products">Products</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#location">Location</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu">
+      <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title">MENU</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="nav flex-column gap-4 mt-3">
+          <li class="nav-item">
+            <a class="text-white text-decoration-none" href="#home">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a class="text-white text-decoration-none" href="#products"
+              >PREMIUM COLLECTION</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="text-white text-decoration-none" href="#about"
+              >OUR STORY</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="text-white text-decoration-none" href="#location"
+              >GALLERY LOCATION</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="text-white text-decoration-none" href="#contact"
+              >CONTACT US</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="home" class="hero px-3">
+      <div data-aos="fade-up">
+        <h1 class="display-1 italic">Pure Elegance in Every Bite.</h1>
+        <p class="lead mb-5">
+          Hanya buah pilihan terbaik untuk kualitas hidup premium Anda.
+        </p>
+        <a href="#products" class="btn btn-elegant">EXPLORE COLLECTION</a>
+      </div>
+    </section>
+
+    <section id="products" class="container">
+      <div class="text-center section-title" data-aos="fade-up">
+        <h2>Our Collection</h2>
+        <div class="divider"></div>
+        <p class="text-muted mb-5">
+          Terpilih melalui kurasi ketat untuk menjaga kemewahan rasa.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card card-product">
+            <img
+              src="https://th.bing.com/th/id/OIP.kQTmU6GPNnd3zB8Ru7wAJgHaLt?w=115&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+              class="card-img-top"
+              alt="Melon"
+            />
+            <div class="card-body text-center p-4">
+              <h5 class="fw-bold">Japanese Musk Melon</h5>
+              <p class="text-muted small">
+                Kemurnian rasa yang manis dan lembut.
+              </p>
+              <p class="text-dark fw-bold">Rp 850.000</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card card-product">
+            <img
+              src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&q=80&w=500"
+              class="card-img-top"
+              alt="Nanas"
+            />
+            <div class="card-body text-center p-4">
+              <h5 class="fw-bold">Honey Pineapple</h5>
+              <p class="text-muted small">
+                Nanas madu pilihan dengan kadar gula tinggi.
+              </p>
+              <p class="text-dark fw-bold">Rp 125.000</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card card-product">
+            <img
+              src="https://th.bing.com/th/id/OIP.3v9VkJtukRBC9qj6jlyTNwHaJx?w=130&h=188&c=7&r=0&o=7&pid=1.7&rm=3"
+              class="card-img-top"
+              alt="Berries"
+            />
+            <div class="card-body text-center p-4">
+              <h5 class="fw-bold">Wild Berries Mix</h5>
+              <p class="text-muted small">
+                Antioksidan tinggi dari kebun premium.
+              </p>
+              <p class="text-dark fw-bold">Rp 240.000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="bg-light">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6" data-aos="fade-right">
+            <img
+              src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000"
+              alt="About"
+              class="img-fluid shadow-lg"
+            />
+          </div>
+          <div class="col-md-6 px-lg-5" data-aos="fade-left">
+            <span class="text-uppercase text-muted small fw-bold"
+              >Est. 2023</span
+            >
+            <h2 class="mt-2 mb-4">Filosofi Kesegaran</h2>
+            <p class="lead text-muted">
+              Kami memahami bahwa bagi Anda, buah bukan sekadar makanan,
+              melainkan investasi kesehatan.
+            </p>
+            <p>
+              Fruitique menghadirkan standar baru dalam pengiriman buah segar
+              langsung dari sumbernya dengan kemasan eksklusif yang menjaga
+              kualitas tetap utuh.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="container">
+      <div class="row g-5">
+        <div class="col-md-6" data-aos="fade-up">
+          <h2 class="mb-4">Visit Our Store</h2>
+          <div class="divider ms-0"></div>
+          <div class="ratio ratio-16x9 shadow-sm">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126920.2796191062!2d106.789218!3d-6.2293867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e0f9c0b10d%3A0x67c295777170a48a!2sJakarta%20Selatan!5e0!3m2!1sid!2sid!4v1700000000000"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+        <div
+          id="contact"
+          class="col-md-6"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          <h2 class="mb-4">Order Inquiry</h2>
+          <div class="divider ms-0"></div>
+          <form id="waForm">
+            <div class="mb-3">
+              <label class="form-label small fw-bold">NAMA LENGKAP</label>
+              <input type="text" id="name" class="form-control" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">PILIH PRODUK</label>
+              <select id="product_choice" class="form-control">
+                <option value="Tanya Produk Lain">Pilih Produk...</option>
+                <option value="Musk Melon">Japanese Musk Melon</option>
+                <option value="Honey Pineapple">Honey Pineapple</option>
+                <option value="Wild Berries">Wild Berries Mix</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-bold">CATATAN KHUSUS</label>
+              <textarea
+                id="message"
+                class="form-control"
+                rows="4"
+                placeholder="Contoh: Pengiriman untuk kado/parcel..."
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              onclick="sendToWA()"
+              class="btn btn-elegant w-100"
+            >
+              PESAN SEKARANG VIA WHATSAPP
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-5 bg-white text-center border-top">
+      <div class="container">
+        <h3 class="mb-4">FRUITIQUE</h3>
+        <div class="d-flex justify-content-center gap-4 mb-4">
+          <a href="#" class="text-dark fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark fs-4"
+            ><i class="bi bi-envelope-at"></i
+          ></a>
+        </div>
+        <p class="text-muted small">
+          © 2026 FRUITIQUE PREMIUM INDONESIA. SEMUA HAK DILINDUNGI.
+        </p>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/6281234567890?text=Halo%20Fruitique,%20saya%20tertarik%20dengan%20koleksi%20buah%20premiumnya."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize Animation
+      AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100,
+      });
+
+      // WhatsApp Form Logic
+      function sendToWA() {
+        const phone = "6281234567890"; // GANTI DENGAN NOMOR WA ANDA
+        const name = document.getElementById("name").value;
+        const product = document.getElementById("product_choice").value;
+        const message = document.getElementById("message").value;
+
+        if (name === "" || message === "") {
+          alert("Mohon lengkapi Nama dan Pesan Anda.");
+          return;
+        }
+
+        const text = `Halo Fruitique,%0a%0aSaya ingin memesan buah premium:%0a*Nama:* ${name}%0a*Produk:* ${product}%0a*Catatan:* ${message}`;
+        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+      }
+
+      // Smooth Scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+            // Close offcanvas if mobile
+            const offcanvas = document.querySelector(".offcanvas");
+            const instance = bootstrap.Offcanvas.getInstance(offcanvas);
+            if (instance) instance.hide();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
